@@ -1,0 +1,199 @@
+ :root {
+     color-scheme: dark;
+     --background: #0d0d1a;
+     --panel: rgba(24, 24, 48, 0.92);
+     --border: rgba(255, 255, 255, 0.12);
+     --text: #f7f7fb;
+     --muted: #aaaac0;
+     --accent: #8d7cff;
+     --accent-light: #b6aaff;
+ }
+
+ * {
+     box-sizing: border-box;
+ }
+
+ body {
+     min-height: 100vh;
+     margin: 0;
+     display: grid;
+     place-items: center;
+     padding: 24px;
+     font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+     color: var(--text);
+     background:
+         radial-gradient(circle at 20% 20%, rgba(141, 124, 255, 0.17), transparent 30%),
+         radial-gradient(circle at 80% 80%, rgba(255, 125, 184, 0.12), transparent 28%),
+         var(--background);
+ }
+
+ .game {
+     width: min(720px, 100%);
+     padding: clamp(24px, 5vw, 44px);
+     text-align: center;
+     background: var(--panel);
+     border: 1px solid var(--border);
+     border-radius: 28px;
+     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+     backdrop-filter: blur(16px);
+ }
+
+ h1 {
+     margin: 0 0 8px;
+     font-size: clamp(2rem, 8vw, 3.8rem);
+     letter-spacing: -0.05em;
+ }
+
+ .subtitle {
+     margin: 0 0 28px;
+     color: var(--muted);
+ }
+
+ .scoreboard {
+     display: grid;
+     grid-template-columns: 1fr auto 1fr;
+     align-items: center;
+     gap: 18px;
+     margin-bottom: 24px;
+ }
+
+ .score-card {
+     padding: 16px;
+     background: rgba(255, 255, 255, 0.055);
+     border: 1px solid var(--border);
+     border-radius: 18px;
+ }
+
+ .score-label {
+     display: block;
+     color: var(--muted);
+     font-size: 0.78rem;
+     font-weight: 800;
+     letter-spacing: 0.12em;
+     text-transform: uppercase;
+ }
+
+ .score {
+     display: block;
+     margin-top: 3px;
+     font-size: 2.2rem;
+     font-weight: 800;
+ }
+
+ .versus {
+     color: var(--accent-light);
+     font-weight: 800;
+ }
+
+ .choices {
+     display: grid;
+     grid-template-columns: repeat(3, 1fr);
+     gap: 12px;
+ }
+
+ .choice {
+     min-height: 150px;
+     padding: 18px 10px;
+     border: 1px solid var(--border);
+     border-radius: 22px;
+     color: var(--text);
+     background: rgba(255, 255, 255, 0.06);
+     cursor: pointer;
+     transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+ }
+
+ .choice:hover:not(:disabled) {
+     transform: translateY(-5px);
+     background: rgba(141, 124, 255, 0.16);
+     border-color: rgba(182, 170, 255, 0.55);
+ }
+
+ .choice:active:not(:disabled) {
+     transform: translateY(-1px) scale(0.98);
+ }
+
+ .choice:focus-visible,
+ .reset:focus-visible {
+     outline: 3px solid var(--accent-light);
+     outline-offset: 3px;
+ }
+
+ .choice:disabled {
+     cursor: not-allowed;
+     opacity: 0.55;
+ }
+
+ .choice-icon {
+     display: block;
+     margin-bottom: 8px;
+     font-size: clamp(2.8rem, 9vw, 4.5rem);
+ }
+
+ .choice-name {
+     font-weight: 800;
+     text-transform: capitalize;
+ }
+
+ .round-result {
+     min-height: 72px;
+     display: grid;
+     align-content: center;
+     margin: 22px 0 14px;
+     padding: 14px;
+     border-radius: 16px;
+     background: rgba(0, 0, 0, 0.16);
+ }
+
+ .round-result p {
+     margin: 0;
+ }
+
+ #result {
+     font-size: 1.2rem;
+     font-weight: 800;
+ }
+
+ #picks {
+     margin-top: 5px;
+     color: var(--muted);
+ }
+
+ .reset {
+     display: none;
+     margin: 0 auto;
+     padding: 12px 20px;
+     border: 0;
+     border-radius: 12px;
+     color: #17142b;
+     background: var(--accent-light);
+     font-weight: 900;
+     cursor: pointer;
+ }
+
+ .reset.visible {
+     display: block;
+ }
+
+ @media (max-width: 540px) {
+     body {
+         padding: 12px;
+     }
+
+     .game {
+         padding: 20px 14px;
+         border-radius: 20px;
+     }
+
+     .scoreboard {
+         gap: 8px;
+     }
+
+     .choices {
+         gap: 7px;
+     }
+
+     .choice {
+         min-height: 125px;
+         padding: 12px 5px;
+     }
+ }
